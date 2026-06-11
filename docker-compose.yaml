@@ -1,0 +1,30 @@
+
+services:
+    algorithm-training-app:
+        # depends_on:
+        #     - algorithm-training-go
+        #     - algorithm-training-php
+        image: nginx:1.27.2
+        volumes:
+            - ./app:/var/www/html
+        ports:
+            - 8080:80
+        tty: true
+        working_dir: /var/www/html
+    algorithm-training-go:
+        image: golang:1.23.2
+        volumes:
+            - ./app:/var/www/html
+        working_dir: /var/www/html
+        tty: true
+    algorithm-training-php:
+        image: php:8.3.10-fpm
+        volumes:
+            - ./app:/var/www/html
+        working_dir: /var/www/html
+    algorithm-training-node:
+        image: node:22.9.0
+        tty: true
+        volumes:
+            - ./app:/var/www/html
+        working_dir: /var/www/html
